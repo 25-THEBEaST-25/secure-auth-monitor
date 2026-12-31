@@ -99,7 +99,7 @@ TEST_DATABASE_URL=postgresql+psycopg2://... python -m pytest   # Postgres
 ruff check . && pip-audit -r requirements.txt
 ```
 
-82 tests cover the normal flows and the attacks: forged, expired and `alg: none` tokens, revoked tokens, privilege escalation, brute force, credential stuffing, lock expiry, failure windows, `X-Forwarded-For` spoofing, enumeration, validation, security headers, config validation and migrations (including upgrading a database from before migrations existed). CI runs lint, the suite on both SQLite and Postgres, a dependency vulnerability scan and a Docker build.
+84 tests cover the normal flows and the attacks: forged, expired and `alg: none` tokens, revoked tokens, privilege escalation, brute force, credential stuffing, lock expiry, failure windows, `X-Forwarded-For` spoofing, enumeration, validation, security headers, config validation and migrations (including upgrading a database from before migrations existed). CI runs lint, the suite on both SQLite and Postgres, a dependency vulnerability scan and a Docker build.
 
 ## Limitations
 

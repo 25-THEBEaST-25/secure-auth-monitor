@@ -1,0 +1,10 @@
+# gitleaks configuration. Extends the default rules and allowlists the known-safe
+# attacker-simulation JWTs in the auth test suite.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Attacker-simulation JWT test vectors in tests/test_auth.py: a token forged with the wrong key and an alg:none token, fed in to assert they are REJECTED. These are not real credentials and sign nothing in production."
+condition = "AND"
+paths = ['''tests/test_auth\.py''']
+regexes = ['''ey[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{2,}\.?[A-Za-z0-9_-]*''']
