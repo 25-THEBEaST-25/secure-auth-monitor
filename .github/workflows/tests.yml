@@ -48,3 +48,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t secure-auth-monitor .
+
+  secret-scan:
+    # Secrets anywhere in the git history. .gitleaks.toml allowlists the auth test suite's
+    # attacker-simulation JWT fixtures (forged/none-alg tokens), which are not real credentials.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  /tmp/gitleaks.tar.gz" | sha256sum -c
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git --no-banner --redact .
